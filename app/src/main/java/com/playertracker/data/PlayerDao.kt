@@ -1,0 +1,18 @@
+package com.playertracker.data
+
+import androidx.room3.Delete
+import androidx.room3.Insert
+import androidx.room3.Query
+import com.playertracker.data.models.Player
+import kotlinx.coroutines.flow.Flow
+
+interface PlayerDao {
+    @Insert
+    suspend fun insertPlayer(player: Player)
+
+    @Query("SELECT * FROM Player BY id DESC")
+    fun getPlayers(): Flow<List<Player>>
+
+    @Delete
+    suspend fun deletePlayer(player: Player)
+}
