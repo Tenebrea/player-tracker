@@ -61,6 +61,8 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.koin.annotations)
 
+    implementation(libs.androidx.lifecycle.viewmodel)
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
