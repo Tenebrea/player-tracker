@@ -20,6 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import com.playertracker.presentation.PlayerTrackerApp
 import com.playertracker.ui.theme.PlayerTrackerTheme
 
 class MainActivity : ComponentActivity() {
