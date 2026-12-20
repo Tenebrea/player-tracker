@@ -43,7 +43,7 @@ class CreateEditPlayerViewModel(
                 }
             }
         } catch (e: SQLiteException) {
-
+            // TODO: Process database exceptions
         }
     }
 

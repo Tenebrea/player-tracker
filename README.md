@@ -10,7 +10,7 @@ experience.
 
 List of things wo be in this app:
 
- - Add players into the database (available);
+ - Add players into the database (available, tested);
  - Add notes about each player (TODO);
  - Add checklist of measures for each player (TODO);
  - Track player stats (TODO);
