@@ -18,4 +18,7 @@ interface PlayerDao {
 
     @Delete
     suspend fun deletePlayer(player: Player)
+
+    @Query("SELECT * FROM Player WHERE id=:id")
+    suspend fun getPlayerById(id: Int): Player?
 }

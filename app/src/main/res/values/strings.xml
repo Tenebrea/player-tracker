@@ -11,4 +11,5 @@
     <string name="save_player">Save player</string>
     <string name="create_player">Create player</string>
     <string name="player_name">Player name</string>
+    <string name="empty_player_name_error">Player name cannot be empty</string>
 </resources>

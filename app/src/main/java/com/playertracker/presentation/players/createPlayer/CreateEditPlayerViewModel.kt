@@ -1,6 +1,10 @@
 package com.playertracker.presentation.players.createPlayer
 
+import android.database.sqlite.SQLiteException
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.playertracker.data.PlayerDao
@@ -9,23 +13,37 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.InjectedParam
+import org.koin.core.annotation.KoinViewModel
 
 val RESTRICTED_SYMBOLS = listOf<Char>('\'', '\"', '%', '[', ']', '{', '}', '$', '*')
 
-class CreateEditPlayerViewModel(private val player: Player, private val playerDao: PlayerDao) : ViewModel() {
+@KoinViewModel
+class CreateEditPlayerViewModel(
+    @InjectedParam playerId: Int,
+    private val playerDao: PlayerDao
+) : ViewModel() {
     private val _uiState = MutableStateFlow(CreateEditPlayerUiState())
     val uiState = _uiState.asStateFlow()
+    private var player by mutableStateOf(Player(0, ""))
 
     init {
-        _uiState.update { state ->
-            state.copy(
-                name = player.name
-            )
-        }
-        if (player.id != 0) {
-            _uiState.update { state ->
-                state.copy(creation = false)
+        try {
+            viewModelScope.launch {
+                playerDao.getPlayerById(playerId)?.let { player=it }
+                _uiState.update { state ->
+                    state.copy(
+                        name = player.name
+                    )
+                }
+                if (player.id != 0) {
+                    _uiState.update { state ->
+                        state.copy(creation = false)
+                    }
+                }
             }
+        } catch (e: SQLiteException) {
+
         }
     }
 
@@ -37,7 +55,8 @@ class CreateEditPlayerViewModel(private val player: Player, private val playerDa
         }
     }
 
-    fun savePlayer() {
+    fun savePlayer(): Boolean {
+        """Returns false if encounters an error"""
         if (_uiState.value.name == "") {
             _uiState.update { state ->
                 state.copy(emptyNameError = true)
@@ -48,6 +67,8 @@ class CreateEditPlayerViewModel(private val player: Player, private val playerDa
                 val newPlayer = player.copy(name = _uiState.value.name)
                 playerDao.insertPlayer(newPlayer)
             }
+            return true
         }
+        return false
     }
 }

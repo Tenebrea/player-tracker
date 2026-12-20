@@ -43,7 +43,7 @@ fun PlayersList(
     uiState: PlayerListUiState,
     onDeletePlayer: (Player) -> Unit,
     onAddPlayer: () -> Unit,
-    onDeleteDialogDismiss: () -> Unit
+    onDialogAnswer: (Boolean) -> Unit
 ) {
     Scaffold(
         floatingActionButton = {
@@ -93,9 +93,9 @@ fun PlayersList(
     if (uiState.playerToDelete != null) {
         DeleteUserDialog(
             modifier = Modifier,
-            onDismiss = onDeleteDialogDismiss,
+            onDismiss = { onDialogAnswer(false) },
             playerName = uiState.playerToDelete.name,
-            onPlayerDelete = { onDeletePlayer(uiState.playerToDelete) }
+            onPlayerDelete = { onDialogAnswer(true) }
         )
     }
 }
@@ -147,7 +147,7 @@ fun PlayersListPreview() {
             ),
             onDeletePlayer = { },
             onAddPlayer = { },
-            onDeleteDialogDismiss = {  }
+            onDialogAnswer = {  }
         )
     }
 }
@@ -168,7 +168,7 @@ fun PlayersDeleteDialogPreview() {
             ),
             onDeletePlayer = { },
             onAddPlayer = { },
-            onDeleteDialogDismiss = {  }
+            onDialogAnswer = {  }
         )
     }
 }

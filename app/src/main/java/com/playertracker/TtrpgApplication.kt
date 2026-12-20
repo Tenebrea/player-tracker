@@ -1,6 +1,7 @@
 package com.playertracker
 
 import android.app.Application
+import com.playertracker.di.DataModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.annotation.KoinApplication

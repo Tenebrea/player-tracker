@@ -5,4 +5,5 @@ plugins {
     alias(libs.plugins.androidx.room3) apply false
     alias(libs.plugins.koin.compiler) apply false
     alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
 }

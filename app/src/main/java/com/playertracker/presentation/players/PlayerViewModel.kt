@@ -9,8 +9,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.InjectedParam
+import org.koin.core.annotation.KoinViewModel
 
 
+@KoinViewModel
 class PlayerViewModel(
     private val playerDao: PlayerDao
 ) : ViewModel() {
@@ -42,12 +45,6 @@ class PlayerViewModel(
         }
         _uiState.update { state ->
             state.copy(playerToDelete = null)
-        }
-    }
-
-    fun addPlayer() {
-        viewModelScope.launch {
-            playerDao.insertPlayer(Player(name = ""))
         }
     }
 }
