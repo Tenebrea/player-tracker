@@ -2,12 +2,16 @@ package com.playertracker.presentation.players.common
 
 import android.R
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -22,7 +26,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.playertracker.data.models.Player
 import com.playertracker.ui.theme.PlayerTrackerTheme
 
@@ -30,29 +36,37 @@ import com.playertracker.ui.theme.PlayerTrackerTheme
 fun PlayerCard(
     modifier: Modifier = Modifier,
     player: Player,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    onClick: () -> Unit,
+    contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
     Card(
-        modifier = modifier
+        modifier = modifier.clickable(onClick = onClick)
     ) {
-        Row(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp),
-            horizontalArrangement = Arrangement.Center
+                .padding(contentPadding),
+            contentAlignment = Alignment.TopStart
         ) {
-            Text(
-                text = player.name,
-                style = MaterialTheme.typography.displaySmall
-            )
-            Spacer(modifier = Modifier.weight(1f))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .zIndex(1f)
+            ) {
+                Text(
+                    text = player.name,
+                    style = MaterialTheme.typography.displaySmall
+                )
+            }
             IconButton(
-                onClick = onDelete
+                onClick = onDelete,
+                modifier = Modifier.align(Alignment.TopEnd)
             ) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
                     contentDescription = stringResource(com.playertracker.R.string.delete_player),
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(16.dp).zIndex(10f)
                 )
             }
         }
@@ -66,7 +80,9 @@ fun PlayerCardPreview() {
         PlayerCard(
             modifier = Modifier.fillMaxWidth(),
             player = Player(name = "New Player"),
-            onDelete = {  }
+            onDelete = { },
+            onClick = { },
+            contentPadding = PaddingValues(12.dp)
         )
     }
 }
