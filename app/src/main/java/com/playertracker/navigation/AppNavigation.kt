@@ -36,7 +36,7 @@ fun AppNavigation(
                 onDeletePlayer = { playerListViewModel.promptToDeletePlayer(it) },
                 onAddPlayer = { navController.navigate(PlayerRoute(0)) },
                 onDialogAnswer = { playerListViewModel.deletePlayerDialogAnswer(it) },
-                onPlayerClick = { navController.navigate(PlayerRoute(it.id)) }
+                onPlayerClick = { navController.navigate(PlayerRoute(it.player.id)) }
             )
         }
 

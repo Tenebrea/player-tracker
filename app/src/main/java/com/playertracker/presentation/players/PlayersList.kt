@@ -1,6 +1,5 @@
 package com.playertracker.presentation.players
 
-import android.view.RoundedCorner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,11 +13,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -28,12 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import com.playertracker.R
 import com.playertracker.data.models.Player
+import com.playertracker.data.models.PlayerWithNotes
 import com.playertracker.presentation.players.common.PlayerCard
 import com.playertracker.ui.theme.PlayerTrackerTheme
 
@@ -41,10 +37,10 @@ import com.playertracker.ui.theme.PlayerTrackerTheme
 fun PlayersList(
     modifier: Modifier = Modifier,
     uiState: PlayerListUiState,
-    onDeletePlayer: (Player) -> Unit,
+    onDeletePlayer: (PlayerWithNotes) -> Unit,
     onAddPlayer: () -> Unit,
     onDialogAnswer: (Boolean) -> Unit,
-    onPlayerClick: (Player) -> Unit
+    onPlayerClick: (PlayerWithNotes) -> Unit
 ) {
     Scaffold(
         floatingActionButton = {
@@ -63,11 +59,12 @@ fun PlayersList(
             }
         }
     ) { paddingValues ->
+        paddingValues
         LazyColumn(
-            modifier = modifier.padding(paddingValues),
+            modifier = modifier,
             contentPadding = PaddingValues(8.dp)
         ) {
-            items(uiState.players, key = { player -> player.id }) { player ->
+            items(uiState.players, key = { player -> player.player.id }) { player ->
                 PlayerCard(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -97,7 +94,7 @@ fun PlayersList(
         DeleteUserDialog(
             modifier = Modifier,
             onDismiss = { onDialogAnswer(false) },
-            playerName = uiState.playerToDelete.name,
+            playerName = uiState.playerToDelete.player.name,
             onPlayerDelete = { onDialogAnswer(true) }
         )
     }
@@ -143,9 +140,18 @@ fun PlayersListPreview() {
             modifier = Modifier.fillMaxSize(),
             uiState = PlayerListUiState(
                 players = listOf(
-                    Player(id = 1, name = "Player One"),
-                    Player(id = 2, name = "Player Two"),
-                    Player(id = 3, name = "Player Three")
+                    PlayerWithNotes(
+                        Player(id = 1, name = "Player One"),
+                        notes = emptyList()
+                    ),
+                    PlayerWithNotes(
+                        Player(id = 2, name = "Player Two"),
+                        notes = emptyList()
+                    ),
+                    PlayerWithNotes(
+                        Player(id = 3, name = "Player Three"),
+                        notes = emptyList()
+                    )
                 )
             ),
             onDeletePlayer = { },
@@ -164,11 +170,23 @@ fun PlayersDeleteDialogPreview() {
             modifier = Modifier.fillMaxSize(),
             uiState = PlayerListUiState(
                 players = listOf(
-                    Player(id = 1, name = "Player One"),
-                    Player(id = 2, name = "Player Two"),
-                    Player(id = 3, name = "Player Three")
+                    PlayerWithNotes(
+                        Player(id = 1, name = "Player One"),
+                        notes = emptyList()
+                    ),
+                    PlayerWithNotes(
+                        Player(id = 2, name = "Player Two"),
+                        notes = emptyList()
+                    ),
+                    PlayerWithNotes(
+                        Player(id = 3, name = "Player Three"),
+                        notes = emptyList()
+                    )
                 ),
-                playerToDelete = Player(id = 1, name = "Player One")
+                playerToDelete = PlayerWithNotes(
+                    Player(id = 1, name = "Player One"),
+                    notes = emptyList()
+                )
             ),
             onDeletePlayer = { },
             onAddPlayer = { },

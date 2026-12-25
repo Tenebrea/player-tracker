@@ -1,8 +1,9 @@
 package com.playertracker.presentation.players
 
 import com.playertracker.data.models.Player
+import com.playertracker.data.models.PlayerWithNotes
 
 data class PlayerListUiState(
-    val players: List<Player> = emptyList(),
-    val playerToDelete: Player? = null
+    val players: List<PlayerWithNotes> = emptyList(),
+    val playerToDelete: PlayerWithNotes? = null
 )

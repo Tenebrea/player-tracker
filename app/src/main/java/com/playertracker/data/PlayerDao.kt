@@ -5,7 +5,10 @@ import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
+import androidx.room3.Transaction
+import com.playertracker.data.models.Note
 import com.playertracker.data.models.Player
+import com.playertracker.data.models.PlayerWithNotes
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -13,12 +16,20 @@ interface PlayerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPlayer(player: Player)
 
-    @Query("SELECT * FROM Player ORDER BY id DESC")
-    fun getPlayers(): Flow<List<Player>>
+    @Transaction
+    @Query("SELECT * FROM player ORDER BY id DESC")
+    fun getPlayers(): Flow<List<PlayerWithNotes>>
 
     @Delete
     suspend fun deletePlayer(player: Player)
 
-    @Query("SELECT * FROM Player WHERE id=:id")
-    suspend fun getPlayerById(id: Int): Player?
+    @Insert
+    suspend fun insertNote(note: Note)
+
+    @Insert
+    suspend fun insertNotes(note: List<Note>)
+
+    @Transaction
+    @Query("SELECT * FROM player WHERE id=:id")
+    suspend fun getPlayerById(id: Int): PlayerWithNotes?
 }

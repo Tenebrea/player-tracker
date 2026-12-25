@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Save
@@ -14,6 +15,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -72,14 +75,24 @@ fun CreateEditPlayerScreen(
             TextField(
                 value = uiState.name,
                 onValueChange = { onNameChange(it) },
-                placeholder = { Text(stringResource(R.string.player_name)) },
-                modifier = Modifier.fillMaxWidth()
+                placeholder = { Text(
+                    text = stringResource(R.string.player_name),
+                    style = MaterialTheme.typography.displaySmall
+                ) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                textStyle = MaterialTheme.typography.displaySmall,
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                )
             )
             if (uiState.emptyNameError) {
                 Text(
                     text = stringResource(R.string.empty_player_name_error),
                     color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 16.dp)
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp)
                 )
             }
         }

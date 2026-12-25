@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.room3.Room
 import com.playertracker.data.PlayerDao
 import com.playertracker.data.PlayerDatabase
+import com.playertracker.data.migrations.MigrationSpec1To2
 import com.playertracker.presentation.players.PlayerViewModel
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Configuration

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.playertracker.data.PlayerDao
 import com.playertracker.data.models.Player
+import com.playertracker.data.models.PlayerWithNotes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -29,7 +30,7 @@ class PlayerViewModel(
         }
     }
 
-    fun promptToDeletePlayer(player: Player) {
+    fun promptToDeletePlayer(player: PlayerWithNotes) {
         _uiState.update { state ->
             state.copy(playerToDelete = player)
         }
@@ -39,7 +40,7 @@ class PlayerViewModel(
         if (delete) {
             _uiState.value.playerToDelete?.let {
                 viewModelScope.launch {
-                    playerDao.deletePlayer(it)
+                    playerDao.deletePlayer(it.player)
                 }
             }
         }
