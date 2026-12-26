@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.KoinViewModel
 
@@ -47,5 +48,9 @@ class PlayerViewModel(
         _uiState.update { state ->
             state.copy(playerToDelete = null)
         }
+    }
+
+    fun addPlayer(): Int {
+        return runBlocking { playerDao.insertPlayer(Player(name = "")).toInt() }
     }
 }

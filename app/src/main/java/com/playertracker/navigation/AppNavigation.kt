@@ -34,27 +34,39 @@ fun AppNavigation(
                 modifier = Modifier.fillMaxWidth(),
                 uiState = uiState,
                 onDeletePlayer = { playerListViewModel.promptToDeletePlayer(it) },
-                onAddPlayer = { navController.navigate(PlayerRoute(0)) },
+                onAddPlayer = { navController.navigate(PlayerRoute(playerListViewModel.addPlayer(), true)) },
                 onDialogAnswer = { playerListViewModel.deletePlayerDialogAnswer(it) },
-                onPlayerClick = { navController.navigate(PlayerRoute(it.player.id)) }
+                onPlayerClick = { navController.navigate(PlayerRoute(it.player.id, false)) }
             )
         }
 
         composable<PlayerRoute> { backstackEntry ->
             val playerRoute: PlayerRoute = backstackEntry.toRoute()
-            val viewModel = koinViewModel<CreateEditPlayerViewModel> { parametersOf(playerRoute.playerId) }
+            val viewModel = koinViewModel<CreateEditPlayerViewModel> { parametersOf(playerRoute.playerId, playerRoute.create) }
             val uiState = viewModel.uiState.collectAsState()
 
             CreateEditPlayerScreen(
                 modifier = Modifier.fillMaxWidth(),
                 uiState = uiState.value,
                 onNameChange = { viewModel.editName(it) },
-                onBack = { navController.navigateUp() },
+                onBack = {
+                    if (uiState.value.creation) { viewModel.deletePlayer() }
+                    navController.navigateUp()
+                         },
                 onSave = {
                     val saveResult = viewModel.savePlayer()
                     if (saveResult) {
                         navController.navigateUp()
                     }
+                },
+                onMenuToggle = { viewModel.toggleDropdownMenu(it) },
+                onAddNote = { viewModel.addNote() },
+                onNoteClick = { viewModel.openNoteDialog(it) },
+                onDismissNoteDialog = { viewModel.onDismissDialog() },
+                onNoteNameChange = { viewModel.onNoteNameChange(it) },
+                onNoteSave = {
+                    viewModel.onNoteSave()
+                    viewModel.onDismissDialog()
                 }
             )
         }

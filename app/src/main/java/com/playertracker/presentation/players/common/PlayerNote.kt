@@ -1,6 +1,7 @@
 package com.playertracker.presentation.players.common
 
 import android.service.autofill.OnClickAction
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,7 +30,11 @@ fun PlayerNote(
         modifier,
         colors = CardDefaults.cardColors()
     ) {
-        Box(modifier = Modifier.padding(contentPadding)) {
+        Box(
+            modifier = Modifier
+                .clickable(onClick=onClick)
+                .padding(contentPadding)
+        ) {
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodySmall,

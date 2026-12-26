@@ -3,6 +3,8 @@ package com.playertracker.presentation.players
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -43,26 +46,26 @@ fun PlayersList(
     onPlayerClick: (PlayerWithNotes) -> Unit
 ) {
     Scaffold(
+        contentWindowInsets = WindowInsets(0),
+        modifier = modifier,
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onAddPlayer,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
-                    .size(16.dp)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(MaterialTheme.colorScheme.primary)
             ) {
                 Icon(
                     imageVector = Icons.Filled.Add,
-                    contentDescription = stringResource(R.string.add_new_player),
-                    tint = MaterialTheme.colorScheme.onPrimary
+                    contentDescription = stringResource(R.string.add_new_player)
                 )
             }
-        }
+        },
+        floatingActionButtonPosition = FabPosition.End
     ) { paddingValues ->
-        paddingValues
         LazyColumn(
-            modifier = modifier,
-            contentPadding = PaddingValues(8.dp)
+            contentPadding = paddingValues,
         ) {
             items(uiState.players, key = { player -> player.player.id }) { player ->
                 PlayerCard(

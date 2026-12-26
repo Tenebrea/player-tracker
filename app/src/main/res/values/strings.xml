@@ -12,4 +12,7 @@
     <string name="create_player">Create player</string>
     <string name="player_name">Player name</string>
     <string name="empty_player_name_error">Player name cannot be empty</string>
+    <string name="dropdown_menu">Open dropdown menu</string>
+    <string name="note_name">Note name</string>
+    <string name="empty_note_name_error">Note text cannot be empty</string>
 </resources>

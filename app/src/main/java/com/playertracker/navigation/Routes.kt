@@ -6,4 +6,4 @@ import kotlinx.serialization.Serializable
 data object PlayerList
 
 @Serializable
-data class PlayerRoute(val playerId: Int)
+data class PlayerRoute(val playerId: Int, val create: Boolean)

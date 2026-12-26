@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface PlayerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertPlayer(player: Player)
+    suspend fun insertPlayer(player: Player): Long
 
     @Transaction
     @Query("SELECT * FROM player ORDER BY id DESC")
@@ -23,13 +23,13 @@ interface PlayerDao {
     @Delete
     suspend fun deletePlayer(player: Player)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNote(note: Note)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNotes(note: List<Note>)
 
     @Transaction
     @Query("SELECT * FROM player WHERE id=:id")
-    suspend fun getPlayerById(id: Int): PlayerWithNotes?
+    fun getPlayerById(id: Int): Flow<PlayerWithNotes>
 }
