@@ -6,6 +6,7 @@ import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
+import androidx.room3.Update
 import com.playertracker.data.models.Note
 import com.playertracker.data.models.Player
 import com.playertracker.data.models.PlayerWithNotes
@@ -28,6 +29,9 @@ interface PlayerDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNotes(note: List<Note>)
+
+    @Update
+    suspend fun updatePlayer(player: Player)
 
     @Transaction
     @Query("SELECT * FROM player WHERE id=:id")

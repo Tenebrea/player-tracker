@@ -21,7 +21,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.playertracker.presentation.PlayerTrackerApp
+import com.playertracker.presentation.players.createPlayer.CreateEditPlayerViewModel
 import com.playertracker.ui.theme.PlayerTrackerTheme
+import org.koin.compose.viewmodel.koinViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

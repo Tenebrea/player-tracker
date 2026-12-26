@@ -1,15 +1,19 @@
 package com.playertracker.presentation.players.createPlayer
 
+import android.app.Activity
 import android.database.sqlite.SQLiteException
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.playertracker.data.PlayerDao
 import com.playertracker.data.models.Note
 import com.playertracker.data.models.Player
 import com.playertracker.data.models.PlayerWithNotes
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -23,7 +27,7 @@ val RESTRICTED_SYMBOLS = listOf<Char>('\'', '\"', '%', '[', ']', '{', '}', '$', 
 
 @KoinViewModel
 class CreateEditPlayerViewModel(
-    @InjectedParam playerId: Int,
+    @InjectedParam private val playerId: Int,
     @InjectedParam create: Boolean,
     private val playerDao: PlayerDao
 ) : ViewModel() {
@@ -31,22 +35,26 @@ class CreateEditPlayerViewModel(
     val uiState = _uiState.asStateFlow()
     private var player by mutableStateOf(PlayerWithNotes(Player(0, "")))
 
+    private var playerCollection: Job? = null
+
     init {
+        _uiState.update { state ->
+            state.copy(creation = create)
+        }
         try {
-            viewModelScope.launch {
+            playerCollection = viewModelScope.launch {
                 playerDao.getPlayerById(playerId)
-                    .distinctUntilChanged()
                     .collect {
                         player=it
                         _uiState.update { state ->
                             state.copy(
                                 name = player.player.name,
                                 notes = player.notes,
-                                creation = create
                             )
                         }
                     }
             }
+
         } catch (e: SQLiteException) {
             // TODO: Process database exceptions
         }
@@ -56,6 +64,11 @@ class CreateEditPlayerViewModel(
         if (!newName.any {it in RESTRICTED_SYMBOLS}) {
             _uiState.update { state ->
                 state.copy(name = newName)
+            }
+            viewModelScope.launch {
+                val changedPlayer = player.player.copy(name = newName)
+
+                playerDao.updatePlayer(changedPlayer)
             }
         }
     }
@@ -129,7 +142,7 @@ class CreateEditPlayerViewModel(
         if (!_uiState.value.emptyNameError) {
             viewModelScope.launch {
                 val newPlayer = player.copy(player = player.player.copy(name = _uiState.value.name))
-                playerDao.insertPlayer(newPlayer.player)
+                playerDao.updatePlayer(newPlayer.player)
                 playerDao.insertNotes(player.notes)
             }
             return true
@@ -138,6 +151,7 @@ class CreateEditPlayerViewModel(
     }
 
     fun deletePlayer() {
+        playerCollection?.cancel()
         viewModelScope.launch {
             playerDao.deletePlayer(player.player)
         }

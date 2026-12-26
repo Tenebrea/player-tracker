@@ -1,8 +1,11 @@
 package com.playertracker.navigation
 
+import android.app.Activity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -13,6 +16,11 @@ import com.playertracker.presentation.players.PlayersList
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.toRoute
 import com.playertracker.presentation.players.createPlayer.CreateEditPlayerScreen
 import com.playertracker.presentation.players.createPlayer.CreateEditPlayerViewModel
@@ -45,6 +53,27 @@ fun AppNavigation(
             val viewModel = koinViewModel<CreateEditPlayerViewModel> { parametersOf(playerRoute.playerId, playerRoute.create) }
             val uiState = viewModel.uiState.collectAsState()
 
+            BackHandler(true) {
+                if (uiState.value.creation) { viewModel.deletePlayer() }
+                navController.navigateUp()
+            }
+
+            if (uiState.value.creation) {
+                val lifecycleOwner = LocalLifecycleOwner.current
+                DisposableEffect(lifecycleOwner) {
+                    val observer = LifecycleEventObserver { _, event ->
+                        if (event == Lifecycle.Event.ON_DESTROY) {
+                            viewModel.deletePlayer()
+                        }
+                    }
+                    lifecycleOwner.lifecycle.addObserver(observer)
+
+                    onDispose {
+                        lifecycleOwner.lifecycle.removeObserver(observer)
+                    }
+                }
+            }
+
             CreateEditPlayerScreen(
                 modifier = Modifier.fillMaxWidth(),
                 uiState = uiState.value,
@@ -60,7 +89,10 @@ fun AppNavigation(
                     }
                 },
                 onMenuToggle = { viewModel.toggleDropdownMenu(it) },
-                onAddNote = { viewModel.addNote() },
+                onAddNote = {
+                    viewModel.addNote()
+                    viewModel.toggleDropdownMenu(false)
+                            },
                 onNoteClick = { viewModel.openNoteDialog(it) },
                 onDismissNoteDialog = { viewModel.onDismissDialog() },
                 onNoteNameChange = { viewModel.onNoteNameChange(it) },
